@@ -1,0 +1,111 @@
+GPU-DIAG UNIVERSAL 2.0 — AMD Radeon / NVIDIA GeForce RTX
+=======================================================
+
+1. PREPARAR EN WINDOWS 10/11 x64
+- USB de 32 GB nominales minimo (USB 3 recomendado), 64 GB opcional.
+- Extrae TODO el ZIP a una carpeta del disco de Windows, no al USB.
+- Haz copia de REPORTS si ya usaste v1: esta preparacion BORRA el USB.
+- Desconecta otros discos USB. Clic derecho Iniciar-Windows.cmd -> Ejecutar
+  como administrador. Selecciona el numero correcto y confirma BORRAR N.
+- Descarga Ventoy, Ubuntu Desktop 24.04 LTS, Pop!_OS 24.04 NVIDIA build 29
+  y memtest_vulkan. Las dos ISO se descargan antes del borrado. La imagen
+  Pop esta fijada a un build con SHA256 oficial (no se busca la mas reciente).
+- Verifica hashes publicados; si GitHub no publica digest, registra el hash
+  local, que no es una autenticacion independiente. Descargas en cache:
+  %LOCALAPPDATA%\GPU-Diag-Cache. Requiere Internet durante preparacion.
+- Expulsa el USB GPUDIAG de forma segura. No requiere Internet en el banco
+  si funcionan los drivers de la imagen Live. No se instala Linux en el PC.
+
+2. BANCO DE PRUEBAS
+- Etiqueta fisicamente las tarjetas (MSI-01 ... MSI-10, RTX-01 ... RTX-05).
+- Con PC apagado y desconectado, instala una sola GPU bajo prueba, directamente
+  al PCIe x16. Usa fuente y cables conocidos buenos. No uses riser inicialmente.
+- Inspecciona conectores, ventiladores, cortos, quemaduras y disipador. No hagas
+  pruebas de carga si hay sospecha de contacto termico o daño electrico.
+- En el menu Ventoy selecciona la imagen adecuada:
+    AMD: ubuntu-24.04...-desktop-amd64.iso -> Try Ubuntu.
+    NVIDIA RTX: pop-os_24.04_amd64_nvidia_29.iso -> Try Demo Mode.
+- NO selecciones Install. Arranca en modo normal, no safe graphics, para carga.
+  Si falla el arranque normal, usa modo seguro solo para inventario si existe.
+- Pop!_OS puede requerir Secure Boot desactivado. Solo en un banco dedicado,
+  anota la configuracion inicial y conoce el impacto (p.ej. BitLocker en Windows).
+  Si no quieres cambiarla, usa Ubuntu para inventario sin carga NVIDIA.
+- La compatibilidad Ventoy/firmware/driver depende del equipo; no garantizada.
+  Si falla Pop en modo normal, prueba el modo GRUB2 de Ventoy si disponible.
+
+3. EJECUTAR
+Abre la terminal y pega una unica linea:
+
+sudo bash -c 'd=$(blkid -L GPUDIAG) || exit 1; m=$(findmnt -rn -S "$d" -o TARGET | head -n1); if [ -z "$m" ]; then mkdir -p /mnt/gpu-diag; mount "$d" /mnt/gpu-diag || exit 1; m=/mnt/gpu-diag; fi; exec bash "$m/GPU-DIAG/diagnostico.sh"'
+
+El script detecta AMD/NVIDIA automaticamente y pide una etiqueta fisica.
+Modo standard por defecto. Para la primera tarjeta, comienza con quick:
+  agrega --mode quick antes de la ultima comilla simple del comando.
+Alternativamente abre GPUDIAG/GPU-DIAG en el gestor de archivos, abre una
+terminal alli y ejecuta:
+  sudo bash diagnostico.sh --card MSI-01 --mode quick --note antes-mantenimiento
+  sudo bash diagnostico.sh --card MSI-01 --mode standard --note despues-mantenimiento
+  sudo bash diagnostico.sh --card RTX-01 --mode standard --note piloto
+  sudo bash diagnostico.sh --card RTX-01 --mode extended --note validacion
+Modos:
+  quick: inventario sin carga deliberada (1-2 min aprox.).
+  standard: dos ciclos memtest_vulkan (10-13 min aprox. mas inventario).
+  extended: seis ciclos (30-38 min aprox. mas inventario).
+Si hay multiples GPU AMD/NVIDIA, --pci 0000:01:00.0 permite elegir el BDF
+exacto que aparece en pci-all.txt. Si hay varias del mismo fabricante, las
+pruebas de carga se bloquean aun con --pci; retira o deshabilita las demas.
+Intel se incluye en inventario PCI, pero no se valida con carga en este kit.
+
+4. SEGURIDAD TERMICA
+- AMD: edge 85 C, hotspot 100 C y VRAM 95 C.
+- NVIDIA: nucleo 80 C, hotspot 95 C y VRAM 90 C (si estan expuestos).
+- Limites propios, conservadores, NO limites oficiales del fabricante.
+- Sin temperatura de nucleo valida, no se ejecuta carga. RX 5700 XT requiere
+  hotspot. Si existe otro sensor al iniciar, su perdida durante carga detiene
+  el test. En otras GPU sin sensor hotspot/VRAM, escribe SUPERVISAR para
+  autorizar carga vigilada; Enter deja solo inventario. Se registra el permiso.
+  --allow-missing-thermal equivale al permiso explicito, no usar desatendido.
+- No se puede verificar la temperatura de los componentes sin sensor. No hay
+  garantia termica: un cuelgue de kernel/driver puede impedir la parada.
+- Ctrl+C detiene. Si hay humo, olor, ruido anormal o se congela, apaga el banco.
+  El guard termina el proceso de prueba, no corta la alimentacion del equipo.
+- No se modifican VBIOS, voltajes, clocks, potencia ni ventiladores. No se
+  habilita acceso SSH, no se ejecutan mineros ni se escribe en discos internos.
+
+5. RESULTADOS
+  GPUDIAG/REPORTS/MSI-01_FECHA.zip, RTX-01_FECHA.zip, etc.
+Envia los ZIP. Si el PC se congela antes de crear el ZIP, recupera la carpeta
+REPORTS/<etiqueta_fecha> en Windows y comprimela manualmente. Algunos ultimos
+registros pueden perderse si el kernel se bloquea. No borres los intentos.
+Los logs pueden contener identificadores de hardware, seriales y hostname;
+revisalos antes de compartirlos. Incluye nota de sintomas y tipo de conexion.
+
+Ambos: inventario PCIe, driver, kernel antes/durante/despues, telemetria CSV,
+prueba de VRAM Vulkan y versiones. Se comprueba direccion PCI del dispositivo
+reportado por la prueba; si no se confirma, el resultado es inconcluso.
+AMD: VBIOS binario y SHA256 si debugfs los expone, tabla de potencia y hwmon.
+NVIDIA: nvidia-smi -q y XML, version VBIOS, UUID, temperaturas disponibles,
+consumo, clocks, memoria, PCIe, motivos de limitacion, ECC si soportado, Xid.
+NVIDIA: NO incluye NVFlash ni volcado ROM binario, CUDA memtest o control
+por SSH. Se evita distribuir herramientas de firmware no verificadas.
+
+Estados: INVENTORY_ONLY no implica aprobacion; INCONCLUSIVE significa que
+no se pudo validar; SAFETY_STOP indica proteccion; TOOL_REPORTED_ERROR o
+KERNEL_ERRORS_REVIEW requieren revision; VRAM_TESTS_COMPLETED solo significa
+que finalizaron las pruebas previstas, no que toda la GPU este sana. Se
+requiere revisar errores del kernel, temperaturas, sintomas y otras cargas.
+Memtest no cubre toda VRAM reservada, shaders, salidas de video ni toda carga
+3D. No incluye benchmark 3D independiente ni pruebas de mineria o flasheo.
+
+6. FUENTES
+https://releases.ubuntu.com/24.04/
+https://system76.com/download-pop/
+https://system76.com/support/install-pop/
+https://www.ventoy.net/en/doc_windows_cli.html
+https://github.com/GpuZelenograd/memtest_vulkan
+https://docs.nvidia.com/deploy/nvidia-smi/index.html
+https://www.kernel.org/doc/html/latest/gpu/amdgpu/debugfs.html
+
+Validacion local: sintaxis Python/Bash y pruebas unitarias de parsing y guard.
+No probado en Windows, hardware real ni arranque Ventoy. Piloto primero con
+una MSI y una RTX. La disponibilidad de sensores y driver varia por modelo.

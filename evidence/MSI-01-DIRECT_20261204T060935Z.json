@@ -1,0 +1,55 @@
+{
+  "kit_version": "2.1",
+  "label": "MSI-01-DIRECT",
+  "start_utc": "2026-12-04T06:09:35+00:00",
+  "mode": "standard",
+  "status": "SAFETY_STOP",
+  "limits_C": {
+    "1": 85,
+    "2": 100,
+    "3": 95
+  },
+  "tests": [
+    {
+      "phase": "vram-1",
+      "elapsed_s": 299.4,
+      "exit": -9,
+      "stop": "SAFETY_STOP: temperature sensor 1 missing/invalid",
+      "identity_confirmed": true,
+      "result": "SAFETY_STOP"
+    }
+  ],
+  "display_devices": [
+    {
+      "pci": "0000:00:02.0",
+      "vendor": "0x8086",
+      "device": "0x9ba8",
+      "subsystem_vendor": "0x1462",
+      "subsystem_device": "0x7c75"
+    },
+    {
+      "pci": "0000:03:00.0",
+      "vendor": "0x1002",
+      "device": "0x731f",
+      "subsystem_vendor": "0x1462",
+      "subsystem_device": "0x3810"
+    }
+  ],
+  "target_pci": "0000:03:00.0",
+  "vendor": "AMD",
+  "temperature_sensors_required": [
+    1,
+    2,
+    3
+  ],
+  "unavailable_thermal_sensors": [],
+  "end_utc": "2026-12-04T06:14:54+00:00",
+  "vbios_legacy": {
+    "bytes": 59392,
+    "sha256": "7a80d415d81084081f337237e375120869eda477fa1a987ec3caa6dfc510f3c4",
+    "rom_magic_55aa": true
+  },
+  "last_iteration_per_phase": [
+    13483
+  ]
+}

@@ -1,0 +1,7 @@
+# Mantenimiento térmico pendiente
+
+No se dispone todavía de herramientas/materiales; ninguna tarjeta recibió mantenimiento al momento de este historial. No asumir que los espesores de thermal pads coinciden entre SKU 602-V381-170 y 602-V381-42, ni entre PowerColor. No se ha verificado grosor exacto de fábrica ni presupuesto definitivo para el inventario real (seis AMD, no diez). Consultar modelo/revisión/PCB y medir pads originales y distancia de contacto antes de comprar. No apilar pads ni utilizar material demasiado rígido que levante el disipador del die.
+
+Prioridad: MSI-02/MSI-04 por parada de hotspot casi instantánea; PC-02 por 95 °C; MSI-01 por VRAM hasta 92 °C con ventilación automática y resets (aun a temperaturas menores); luego MSI-03 y PC-01. Inspección visual de conectores, ventiladores, polvo, corrosión; desmontaje con equipo completamente apagado; fotografiar configuración original, revisar presión y huella de pasta/pads, sustituir pasta y pads/masilla apropiados y limpiar con productos compatibles. Evitar metal líquido. Validar contacto uniforme, ensamblaje y giro de ventiladores. No aplicar cargas en tarjetas con parada térmica pendiente.
+
+Prueba posterior: inventario, temperatura idle, quick, standard supervisado con límites del kit, comparar a mismas condiciones, extended si pasa y luego minería controlada. Registrar edge, hotspot, VRAM, diferencia hotspot-edge, potencia, RPM, clocks, errores kernel y VRAM. Umbrales del guard son conservadores, no garantía ni límites oficiales.

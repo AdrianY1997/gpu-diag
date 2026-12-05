@@ -1,0 +1,90 @@
+GPU-DIAG KIT 1.0 — MSI RX 5700 XT MECH OC / Navi 10
+===================================================
+
+1. PREPARACION EN WINDOWS 10/11 (x64)
+- USB de 16 GB nominales minimo; 32 GB recomendado, USB 3.0.
+- Copia/extrae todo el ZIP en el disco de Windows, no en el USB.
+- Desconecta otros discos USB. Haz copia de seguridad del USB elegido.
+- Clic derecho en Iniciar-Windows.cmd -> Ejecutar como administrador.
+- Selecciona el numero de disco correcto. El script descarga Ubuntu Desktop
+  24.04 LTS, Ventoy y memtest_vulkan Linux desde sus fuentes oficiales.
+- Confirma BORRAR N (N es el numero de disco). SE BORRA TODO EL USB.
+- Se verifica SHA256 de Ubuntu contra el manifiesto HTTPS oficial; cuando
+  GitHub publica un digest, se verifica tambien. Si no hay digest publicado,
+  se registra el hash local (no constituye autenticacion independiente).
+- Se guardan descargas en %LOCALAPPDATA%\GPU-Diag-Cache para reutilizarlas.
+- El USB quedara con etiqueta GPUDIAG, una ISO y carpetas GPU-DIAG, REPORTS.
+- Expulsa de forma segura. Se necesita Internet en Windows, no en las pruebas
+  si el controlador Vulkan incluido en Ubuntu funciona.
+
+2. BANCO DE PRUEBAS
+- Etiqueta fisicamente las tarjetas MSI-01 a MSI-10.
+- Con el PC apagado y desconectado, instala SOLO UNA tarjeta Navi 10.
+- Primera ronda: PCIe x16 directo, fuente y cables conocidos buenos, sin riser.
+- No pruebes tarjetas con quemaduras, ventiladores trabados o cortocircuitos.
+- No desmontes disipador antes de la primera inspeccion; no hagas carga si
+  sospechas que el contacto termico es malo. Usa --mode quick primero.
+- Desconecta los discos internos si quieres aislamiento fisico adicional.
+- Arranca desde el USB (menu UEFI/F12/F11/ESC segun placa), elige la ISO de
+  Ubuntu en Ventoy, normal mode, y Try Ubuntu (NO instalar Ubuntu).
+- No uses safe graphics para las pruebas de carga: puede desactivar AMDGPU.
+  Si el arranque normal falla, prueba safe graphics SOLO para inventario y
+  anota el fallo. Si Secure Boot bloquea Ventoy consulta su guia oficial;
+  no cambies la seguridad del equipo principal sin conocer el impacto.
+
+3. EJECUTAR
+Abre Terminal (Ctrl+Alt+T) y pega esta unica linea:
+
+sudo bash -c 'd=$(blkid -L GPUDIAG) || exit 1; m=$(findmnt -rn -S "$d" -o TARGET | head -n1); if [ -z "$m" ]; then mkdir -p /mnt/gpu-diag; mount "$d" /mnt/gpu-diag || exit 1; m=/mnt/gpu-diag; fi; exec bash "$m/GPU-DIAG/diagnostico.sh"'
+
+El script pide la etiqueta y realiza 2 ciclos de VRAM (modo standard).
+Si quieres seleccionar modo y nota, agrega al final, antes de la ultima
+comilla simple, por ejemplo:
+  --card MSI-01 --mode quick --note antes-mantenimiento
+  --card MSI-01 --mode standard --note despues-mantenimiento
+  --card MSI-01 --mode extended --note validacion-extendida
+
+Alternativa: abre GPUDIAG en Archivos, entra en GPU-DIAG, clic derecho en el
+fondo -> Abrir en terminal, ejecuta:
+  sudo bash diagnostico.sh --card MSI-01 --mode standard
+
+Modos:
+  quick: inventario sin carga. Usalo si la tarjeta tiene fallos termicos.
+  standard: 2 ciclos de memtest_vulkan, aprox. 10-13 min mas inventario.
+  extended: 6 ciclos, aprox. 30-38 min mas inventario.
+Los tiempos son duraciones de pruebas, no garantias. Ctrl+C interrumpe.
+No dejes la prueba sin supervision; si hay humo/olor/ruido anormal apaga.
+La parada termica interrumpe el proceso de prueba; no corta la alimentacion.
+Limites conservadores: GPU edge 85 C, hotspot 100 C, VRAM 95 C cuando existe
+sensor. Sin edge/hotspot no se hace carga. Sin sensor VRAM, no se valida esa
+temperatura. Un bloqueo de kernel puede impedir incluso la parada automatica.
+
+4. ENTREGAR RESULTADOS
+El USB contiene REPORTS/MSI-01_FECHA.zip y la carpeta sin comprimir.
+Envia el ZIP al chat. Si se congela o reinicia antes de crear el ZIP, apaga,
+arranca Windows, comprime manualmente la carpeta del intento y enviala.
+No borres los informes previos. Los registros pueden contener numero de
+serie, nombre del equipo, detalles PCIe y hardware; revisalos antes de enviar.
+
+Contenido: summary.json, PCI/driver/kernel, VBIOS y tabla de energia si el
+kernel las expone, SHA256 del ROM, telemetria CSV, logs Vulkan/VRAM, registros
+antes/durante/despues y versiones de las herramientas. VBIOS nunca se flashea.
+No se modifica firmware, voltajes, ventiladores, frecuencias ni discos
+internos. Ubuntu Live usa configuracion temporal en RAM, sin persistencia.
+No incluye acceso SSH, minero, prueba 3D dedicada ni prueba de arranque de
+Windows. Memtest Vulkan usa carga compute de VRAM y GPU, no valida todos los
+patrones ni todas las regiones reservadas. PASS de la herramienta no prueba
+que la tarjeta sea completamente sana. Compararemos los ROM con referencias
+exactas de PCB, fabricante de memorias y version antes de recomendar cambios.
+
+5. FUENTES
+https://releases.ubuntu.com/24.04/
+https://www.ventoy.net/en/doc_windows_cli.html
+https://www.ventoy.net/en/doc_start.html
+https://github.com/GpuZelenograd/memtest_vulkan
+https://www.kernel.org/doc/html/latest/gpu/amdgpu/debugfs.html
+
+Validacion de este kit: sintaxis Python/Bash y pruebas unitarias locales.
+No probado en Windows real, arranque USB ni GPU fisica. Piloto con MSI-01
+antes de usar las otras nueve tarjetas. Si falta una herramienta opcional,
+el informe lo indica, sin marcar una prueba omitida como aprobada.

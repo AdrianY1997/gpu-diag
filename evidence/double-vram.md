@@ -1,0 +1,3 @@
+# MSI-01-VRAM-DOBLE.zip
+
+5 dic 2026, 00:47:31 a 00:53:19 hora Colombia. Sensores: 173 muestras, 15/8176 MiB iniciales y 7454/8176 MiB posteriores (91,2% ocupación). Máximos registrados edge 51 °C, junction 58 °C, mem 78 °C. Final 50/57/76 °C. Dos procesos memtest_vulkan en bus 03:00, 731F, cada uno registra 6862 iteraciones y marcador Standard 5-minute test PASSed!, 3.5GB checked por iteración. Total 13.724 iteraciones. Tras estándar comenzó extensión sin iteraciones registradas; finalizó por timeout previsto. kernel.log sin coincidencias de reset, timeout, fault, error, wedged u OOM. No se registró MCLK en este ZIP; 875 MHz era objetivo previo, no verificación independiente. Ocupación ≠ cobertura exacta de toda VRAM. No implica estabilidad permanente.

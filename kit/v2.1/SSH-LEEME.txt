@@ -1,0 +1,48 @@
+GPU-DIAG 2.1 - SSH en red local
+
+PREPARACION WINDOWS
+- Extrae el ZIP en el disco de Windows y conserva la carpeta.
+- USB nuevo: Iniciar-Windows.cmd (como administrador; borra el USB).
+- USB v2 existente: Actualizar-USB.cmd (no formatea ni elimina informes).
+- Se genera una clave ED25519 exclusiva, en %LOCALAPPDATA%\GPU-Diag-SSH.
+  Solo la clave publica se copia al USB. No compartas la privada.
+- Windows necesita Cliente OpenSSH (Caracteristicas opcionales).
+
+CONEXION
+- Celular conectado por Wi-Fi al router, anclaje USB hacia Windows.
+- Banco Linux conectado por Ethernet al mismo router.
+- No todos los celulares permiten trafico hacia LAN desde USB.
+- Si no funciona, prueba Ethernet directo Windows-banco y comparte Internet
+  desde el adaptador USB del celular hacia Ethernet mediante ICS (ncpa.cpl,
+  Propiedades > Uso compartido). Linux debe obtener IPv4 por DHCP.
+  Windows puede usar 192.168.137.1 como gateway, no se presupone.
+
+ARRANQUE
+- Ubuntu Live para AMD, Pop!_OS NVIDIA Live para NVIDIA, igual que v2.
+- Abre terminal local (Ctrl+Alt+T) y ejecuta UNA VEZ POR ARRANQUE:
+  sudo bash -c 'd=$(blkid -L GPUDIAG) || exit 1; m=$(findmnt -rn -S "$d" -o TARGET | head -n1); if [ -z "$m" ]; then mkdir -p /mnt/gpu-diag; mount "$d" /mnt/gpu-diag || exit 1; m=/mnt/gpu-diag; fi; SUDO_USER="$SUDO_USER" exec bash "$m/GPU-DIAG/ssh-setup.sh"'
+- Si hay varias IPv4, selecciona la que pertenece al banco. El script instala OpenSSH si
+  falta (requiere acceso a repositorios), muestra usuario, IP y huella.
+- En Windows, abre Conectar-SSH.cmd, indica IP y usuario, compara la huella.
+  Nunca aceptes una huella distinta. El Live crea una clave nueva al reiniciar.
+- Sin contrasena SSH, solo clave autorizada. El usuario Live dispone de sudo.
+  Usa exclusivamente en equipos y redes propios, no expongas puerto 2222.
+
+DIAGNOSTICO REMOTO
+  sudo gpu-diag --card MSI-01 --mode quick
+  sudo gpu-diag --card MSI-01 --mode standard
+  sudo gpu-diag --card RTX-01 --mode extended
+- Si faltan sensores secundarios, sigue la advertencia del kit v2; no
+  autorices la carga sin supervision fisica. No pruebes una GPU sin vigilancia.
+- Mantén abierta la sesion SSH durante la prueba. Si se corta, revisa REPORTS;
+  no se garantiza la continuidad de la prueba ni un ZIP completo.
+- Escribe exit al terminar. Conectar-SSH ofrece copiar los ZIP a Downloads\GPU-Diag-Reports.
+- Si el equipo se bloquea, apaga de forma segura y recupera el USB. Los informes
+  parciales pueden existir sin ZIP. No repitas pruebas si hay sobrecalentamiento.
+
+LIMITACIONES
+- No se personaliza la ISO ni se instala un servicio persistente. Hay un paso
+  manual local cada arranque. La instalacion de paquetes puede fallar sin Internet.
+- El puerto SSH es 2222 y se vincula a la IPv4 seleccionada; no se abre en router.
+- No se ha probado en Windows real, en un celular real ni arrancando ambas ISO.
+- El diagnostico conserva todas las limitaciones y medidas de seguridad de v2.

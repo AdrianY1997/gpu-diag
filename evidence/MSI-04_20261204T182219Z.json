@@ -1,0 +1,55 @@
+{
+  "kit_version": "2.1",
+  "label": "MSI-04",
+  "start_utc": "2026-12-04T18:22:19+00:00",
+  "mode": "standard",
+  "status": "SAFETY_STOP",
+  "limits_C": {
+    "1": 85,
+    "2": 100,
+    "3": 95
+  },
+  "tests": [
+    {
+      "phase": "vram-1",
+      "elapsed_s": 6.2,
+      "exit": -9,
+      "stop": "SAFETY_STOP: temp2=100.0C reached 100C safety limit",
+      "identity_confirmed": true,
+      "result": "SAFETY_STOP"
+    }
+  ],
+  "display_devices": [
+    {
+      "pci": "0000:00:02.0",
+      "vendor": "0x8086",
+      "device": "0x9ba8",
+      "subsystem_vendor": "0x1462",
+      "subsystem_device": "0x7c75"
+    },
+    {
+      "pci": "0000:03:00.0",
+      "vendor": "0x1002",
+      "device": "0x731f",
+      "subsystem_vendor": "0x1462",
+      "subsystem_device": "0x3810"
+    }
+  ],
+  "target_pci": "0000:03:00.0",
+  "vendor": "AMD",
+  "temperature_sensors_required": [
+    1,
+    2,
+    3
+  ],
+  "unavailable_thermal_sensors": [],
+  "end_utc": "2026-12-04T18:22:46+00:00",
+  "vbios_legacy": {
+    "bytes": 59392,
+    "sha256": "f7f65d01e5386c8ab455e096ced3e35dd9da5171d7d6f84751e98c7a3b657c18",
+    "rom_magic_55aa": true
+  },
+  "last_iteration_per_phase": [
+    55
+  ]
+}
