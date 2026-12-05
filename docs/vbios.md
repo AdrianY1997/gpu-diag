@@ -19,6 +19,13 @@
 - La etiqueta de MSI-01 contiene segmento SB2001; compatible con fecha enero 2020 si corresponde al formato de serial típico, pero no demuestra versión de fábrica. No se publica S/N completo.
 - Próximo paso: solicitar a MSI por serial privado la .102 original o confirmación escrita del firmware compatible exacto. Antes de cualquier flash comprobar con amdvbflash -ai y ayuda de la versión instalada; si admite -biosfileinfo, inspeccionar candidato sin escribir. Con GPU directa x16, iGPU activa, una sola AMD, backups externos, energía estable y recuperación preparada; nunca forzar ni desactivar checks. Después de VBIOS oficial, probar en etapas con límites térmicos, frecuencia efectiva y errores kernel. No aumentar carga antes de mantenimiento si se alcanza límite térmico. No hay nueva escritura ni validación al 100%.
 
+### 2026-12-05: verificación en el banco con AMDVBFlash 4.71
+- `-i`: adapter 0, bus 03:00, DevID 731F, Navi10, MX25L8006E, ROM 0x100000, test pass.
+- `-ai`: PCIID 731F1002, SSID 38101462, Product Name 113-MSITV381MH.102, Config 102.bin, versión 017.001.000.049.000000, fecha 2019-11-12 20:21, Legacy 59392 B, EFI 44032 B; BIOS P/N Not Available.
+- `-biosfileinfo` sobre candidato 190805.rom y MSI-01-BACKUP.rom: BIOS P/N not found en ambos. No es un resultado de compatibilidad ni prueba de ROM corrupta (el respaldo de la tarjeta operativa también lo muestra).
+- SHA256 del respaldo y verificación: 80a3ec2dc10674b825c68defefd5fba9c6221f19a89debccc99f73a008d61253; candidato: f39b9de5e2a2d9c72924333ac445547d76fcdeb2f3fe9e4ce3ad8dc33139a44b. Transferencia íntegra.
+- No se ejecutó escritura. Próximo paso: fabricante confirme por S/N versión original o provea ROM .102 exacta; no forzar comprobaciones ni flashear en riser. No repetir -biosfileinfo sin nueva ROM.
+
 ## Otras MSI
 - MSI-02 y MSI-04-B: ROM legacy de 59392 bytes con SHA256 idéntico `0d604f679e8d4ae380efe5406421a2e05e2ff45622e6409141ac86142a72e613`, variante .103 de aspecto fábrica. No es respaldo completo ni confirmación oficial.
 - MSI-03: .modificada, límites 1450/900 MHz y 130 W según comparación previa. Hash legacy distinto (ver evidence/results.csv).
