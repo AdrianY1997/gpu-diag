@@ -11,6 +11,14 @@
 
 - 2026-12-05: segundo archivo candidato `MSI.RX5700XT.8192.190805.rom` (524288 bytes). Comparación con `MSI.RX5700XT.8192.1737770021.rom` mediante cmp: idénticos byte por byte; ambos SHA256 `f39b9de5e2a2d9c72924333ac445547d76fcdeb2f3fe9e4ce3ad8dc33139a44b`. Ambos contienen 113-MSITV381MH.101 y versión 017.001.000.049.000000. No constituye una versión adicional ni confirma compatibilidad para SKU 602-V381-170. Sin escritura realizada.
 
+### 2026-12-05: verificación adicional de .101 frente a .102
+- Inspección binaria directa: cabecera ATOM a 0x2ac en ambas; subsystem vendor 1462/subsystem device 3810; PCIR vendor 1002 y device 731f en las dos imágenes (Legacy/EFI).
+- Cadenas K4Z80325BC y MT61K256M32 presentes en ambos archivos. Estas cadenas y los IDs no demuestran compatibilidad exacta del SKU ni timings/VRM idénticos.
+- Config real actual: 102.bin (no 381101.sb); candidato: 101.bin; familia 113-MSITV381MH. La ROM actual Legacy 59392 B, candidata 58880 B; EFI 44032 B ambas. Checksum aditivo Legacy válido (0 mod 256) en ambas, no certificación de autenticidad.
+- Catálogo tercero https://modbios.io/v2/vgabios/msi-rx-5700-xt-8192-1737770021 confirma hash y compilación 2019-08-05 de .101. Ficha oficial https://www.msi.com/Graphics-Card/radeon-rx-5700-xt-mech-oc/Specification: memoria 14 Gbps, potencia total nominal 225 W, boost anunciado 1925 MHz (no confundir con techo OD o PPT interno). Soporte oficial https://www.msi.com/Graphics-Card/Radeon-RX-5700-XT-MECH-OC/support no ofrece una confirmación de .101 para este SKU en la información accesible. En foro https://igorslab.de/community/threads/gigabyte-5700-xt-bios-mod-fails.3304/page-95 se menciona .102 y .103, sin archivo original verificado.
+- La etiqueta de MSI-01 contiene segmento SB2001; compatible con fecha enero 2020 si corresponde al formato de serial típico, pero no demuestra versión de fábrica. No se publica S/N completo.
+- Próximo paso: solicitar a MSI por serial privado la .102 original o confirmación escrita del firmware compatible exacto. Antes de cualquier flash comprobar con amdvbflash -ai y ayuda de la versión instalada; si admite -biosfileinfo, inspeccionar candidato sin escribir. Con GPU directa x16, iGPU activa, una sola AMD, backups externos, energía estable y recuperación preparada; nunca forzar ni desactivar checks. Después de VBIOS oficial, probar en etapas con límites térmicos, frecuencia efectiva y errores kernel. No aumentar carga antes de mantenimiento si se alcanza límite térmico. No hay nueva escritura ni validación al 100%.
+
 ## Otras MSI
 - MSI-02 y MSI-04-B: ROM legacy de 59392 bytes con SHA256 idéntico `0d604f679e8d4ae380efe5406421a2e05e2ff45622e6409141ac86142a72e613`, variante .103 de aspecto fábrica. No es respaldo completo ni confirmación oficial.
 - MSI-03: .modificada, límites 1450/900 MHz y 130 W según comparación previa. Hash legacy distinto (ver evidence/results.csv).

@@ -22,6 +22,8 @@ Driver NVIDIA 595.104.02, CUDA reportado 13.2. Núcleo reposo 42 °C, memoria y 
 
 - 2026-12-05: segundo archivo candidato `MSI.RX5700XT.8192.190805.rom` (524288 bytes). Comparación con `MSI.RX5700XT.8192.1737770021.rom` mediante cmp: idénticos byte por byte; ambos SHA256 `f39b9de5e2a2d9c72924333ac445547d76fcdeb2f3fe9e4ce3ad8dc33139a44b`. Ambos contienen 113-MSITV381MH.101 y versión 017.001.000.049.000000. No constituye una versión adicional ni confirma compatibilidad para SKU 602-V381-170. Sin escritura realizada.
 
+- Inspección adicional de .101: IDs coinciden, configuración .101 vs .102, checksum Legacy válido; no confirma SKU exacto. Solicitar ROM original a MSI (ver vbios.md).
+
 ## MSI-02, MSI-03, MSI-04
 - MSI-02: hotspot salto a 102 °C, edge 51, VRAM 46, fase 1,1 s; guard activado. Prioridad térmica.
 - MSI-03: primer intento sin dGPU detectada (solo iGPU); directo y Gen1 completaron 2 fases cada uno, 26.873 y 26.791 iteraciones, máximos 65/82/84 y 63/86/84. Evidencia de VBIOS ajustado para minería; revisión pendiente.

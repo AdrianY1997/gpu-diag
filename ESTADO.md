@@ -5,6 +5,8 @@ MSI-01: recuperación por software provisional. El VBIOS actual está modificado
 
 **Actualización VBIOS:** el segundo candidato 190805.rom es idéntico al .101 anterior (SHA256 f39b9de5e2a2d9c72924333ac445547d76fcdeb2f3fe9e4ce3ad8dc33139a44b). No aporta una confirmación nueva; no flashear.
 
+Actualización: inspección binaria confirma mismos IDs, familia, cadenas Samsung/Micron e imágenes Legacy/EFI; .101 sigue sin confirmación para SKU exacto. Priorizar .102 original de MSI. No se ha flasheado.
+
 ## Siguiente acción
 1. No repetir pruebas a 900 MHz ni flashear MSI-01 ahora. Consultar a MSI por ROM de fábrica para SKU 602-V381-170 y Samsung; comparar sin escritura. Preservar los dos respaldos existentes.
 2. Verificar ventilación automática y ajustes con `sudo lact cli stats` y lecturas de sysfs; apagar antes de cambiar tarjeta.
