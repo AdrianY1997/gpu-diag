@@ -9,6 +9,8 @@
 - Candidato previo `MSI.RX5700XT.8192.1737770021.rom` (512 KiB, .101, IDs coincidentes; tablas Samsung/Micron, 2100 MHz GPU, 875 memoria, 195 W, 1200 mV, timings distintos): **no está validado para 602-V381-170**, no flashear. Los tamaños diferentes no prueban por sí solos incompatibilidad; una lectura de todo el chip no es equivalente a una ROM distribuida.
 - Solicitar firmware oficial a MSI para SKU exacto/revisión y fabricante de memoria. Comparar straps, identificadores, tablas PowerPlay y estructura EFI. No usar coincidencia de versión como única validación.
 
+- 2026-12-05: segundo archivo candidato `MSI.RX5700XT.8192.190805.rom` (524288 bytes). Comparación con `MSI.RX5700XT.8192.1737770021.rom` mediante cmp: idénticos byte por byte; ambos SHA256 `f39b9de5e2a2d9c72924333ac445547d76fcdeb2f3fe9e4ce3ad8dc33139a44b`. Ambos contienen 113-MSITV381MH.101 y versión 017.001.000.049.000000. No constituye una versión adicional ni confirma compatibilidad para SKU 602-V381-170. Sin escritura realizada.
+
 ## Otras MSI
 - MSI-02 y MSI-04-B: ROM legacy de 59392 bytes con SHA256 idéntico `0d604f679e8d4ae380efe5406421a2e05e2ff45622e6409141ac86142a72e613`, variante .103 de aspecto fábrica. No es respaldo completo ni confirmación oficial.
 - MSI-03: .modificada, límites 1450/900 MHz y 130 W según comparación previa. Hash legacy distinto (ver evidence/results.csv).

@@ -3,6 +3,8 @@
 ## Punto actual
 MSI-01: recuperación por software provisional. El VBIOS actual está modificado para minería o tiene límites no típicos de fábrica. A 900 MHz de memoria hay resets repetidos aun con ventilador fijo 70% y con ensayo de voltaje. A 875 MHz, dos pruebas extendidas (12 fases combinadas, 159.551 iteraciones registradas) terminaron sin errores reportados. Prueba doble posterior: dos procesos, 13.724 iteraciones, 7454/8176 MiB ocupados (~91,2%), máximos 51/58/78 °C (edge/hotspot/mem), sin error registrado en kernel de esa prueba. Frecuencia de 875 MHz era el ajuste previsto, no registrada por esa prueba doble. No se ha restaurado VBIOS ni realizado mantenimiento térmico. No operar de forma permanente sin validación posterior.
 
+**Actualización VBIOS:** el segundo candidato 190805.rom es idéntico al .101 anterior (SHA256 f39b9de5e2a2d9c72924333ac445547d76fcdeb2f3fe9e4ce3ad8dc33139a44b). No aporta una confirmación nueva; no flashear.
+
 ## Siguiente acción
 1. No repetir pruebas a 900 MHz ni flashear MSI-01 ahora. Consultar a MSI por ROM de fábrica para SKU 602-V381-170 y Samsung; comparar sin escritura. Preservar los dos respaldos existentes.
 2. Verificar ventilación automática y ajustes con `sudo lact cli stats` y lecturas de sysfs; apagar antes de cambiar tarjeta.
