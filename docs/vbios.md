@@ -31,6 +31,12 @@
 - Esta respuesta no confirma que la ROM .101 sea compatible ni que el contenido de .102 instalado sea original. Un número de versión conservado en una ROM modificada puede no generar una actualización disponible.
 - Siguiente acción: iniciar Windows con MSI-01 directamente en PCIe x16, una sola AMD, con respaldos completos y sin carga; instalar MSI Center desde https://www.msi.com/Landing/msi-center/download y consultar Support > Live Update > Scan, además de Advanced si aparece. Capturar versión actual y ofrecida, identificar inequívocamente VGA BIOS TV381MH y no instalar todavía. Si no aparece, comprobar si MSI Live Update 6 (manual oficial https://us.msi.com/page/Live-Update-6-Manual) está soportado para esta tarjeta y solicitar al soporte procedimiento de reinstalación del mismo firmware para VBIOS modificado. No actualizar BIOS de placa base por error. No se ha flasheado.
 
+### 2026-12-06: ruta Linux, sin trasladar MSI-01 al equipo personal
+- El propietario prefiere mantener la GPU en el banco Pop!_OS. AMDVBFlash 4.71 ya permite respaldo y escritura nativos; falta ROM oficial exacta, no herramienta de flash.
+- MSI Center requiere Windows 10/11 x64 según https://download-2.msi.com/archive/mnu_exe/mb/MSICENTER.pdf; Wine/Proton no son rutas validadas para acceso PCIe ni escritura de firmware. No flashear con ellos.
+- Consulta nativa propuesta (sin actualizar firmware): `sudo apt install -y fwupd`, `sudo fwupdmgr refresh`, `fwupdmgr get-devices`, `fwupdmgr get-updates`. Referencia https://github.com/fwupd/fwupd/blob/main/src/fwupdmgr.md. Soporte LVFS específico para esta GPU no confirmado; esperar resultado. No ejecutar `fwupdmgr update`.
+- Alternativa: iniciar Windows en el mismo banco usando SSD de repuesto (desconectar SSD de diagnóstico al instalar para protegerlo), GPU directa x16, iGPU y una sola AMD. Consultar Live Update sin aplicar firmware; pedir al soporte enlace oficial o reinstalación de .102 si no hay actualización. No se ha flasheado.
+
 ## Otras MSI
 - MSI-02 y MSI-04-B: ROM legacy de 59392 bytes con SHA256 idéntico `0d604f679e8d4ae380efe5406421a2e05e2ff45622e6409141ac86142a72e613`, variante .103 de aspecto fábrica. No es respaldo completo ni confirmación oficial.
 - MSI-03: .modificada, límites 1450/900 MHz y 130 W según comparación previa. Hash legacy distinto (ver evidence/results.csv).
