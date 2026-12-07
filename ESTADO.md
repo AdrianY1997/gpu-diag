@@ -9,6 +9,8 @@ Actualización: inspección binaria confirma mismos IDs, familia, cadenas Samsun
 
 AMDVBFlash 4.71 volvió a identificar .102 en adapter 0; -biosfileinfo no encuentra P/N en candidato ni respaldo, hashes verificados en el banco. Compatibilidad exacta pendiente de MSI; no se ha flasheado.
 
+**Respuesta MSI (06 dic):** no facilita la ROM directamente; indica buscar firmware mediante MSI Center Live Update. Próximo paso inmediato: escaneo en Windows (sin flashear), obtener versión ofrecida. Ver docs/vbios.md. Si no hay actualización, pedir reinstalación de la misma versión por posible modificación.
+
 ## Siguiente acción
 1. No repetir pruebas a 900 MHz ni flashear MSI-01 ahora. Consultar a MSI por ROM de fábrica para SKU 602-V381-170 y Samsung; comparar sin escritura. Preservar los dos respaldos existentes.
 2. Verificar ventilación automática y ajustes con `sudo lact cli stats` y lecturas de sysfs; apagar antes de cambiar tarjeta.

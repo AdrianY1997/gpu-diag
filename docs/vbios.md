@@ -26,6 +26,11 @@
 - SHA256 del respaldo y verificación: 80a3ec2dc10674b825c68defefd5fba9c6221f19a89debccc99f73a008d61253; candidato: f39b9de5e2a2d9c72924333ac445547d76fcdeb2f3fe9e4ce3ad8dc33139a44b. Transferencia íntegra.
 - No se ejecutó escritura. Próximo paso: fabricante confirme por S/N versión original o provea ROM .102 exacta; no forzar comprobaciones ni flashear en riser. No repetir -biosfileinfo sin nueva ROM.
 
+### 2026-12-06: respuesta de soporte MSI (aportada por el propietario)
+- MSI no proporciona el archivo BIOS directamente; remite a MSI Center, función Live Update, e indica que sin actualizaciones disponibles se considera instalada la última versión.
+- Esta respuesta no confirma que la ROM .101 sea compatible ni que el contenido de .102 instalado sea original. Un número de versión conservado en una ROM modificada puede no generar una actualización disponible.
+- Siguiente acción: iniciar Windows con MSI-01 directamente en PCIe x16, una sola AMD, con respaldos completos y sin carga; instalar MSI Center desde https://www.msi.com/Landing/msi-center/download y consultar Support > Live Update > Scan, además de Advanced si aparece. Capturar versión actual y ofrecida, identificar inequívocamente VGA BIOS TV381MH y no instalar todavía. Si no aparece, comprobar si MSI Live Update 6 (manual oficial https://us.msi.com/page/Live-Update-6-Manual) está soportado para esta tarjeta y solicitar al soporte procedimiento de reinstalación del mismo firmware para VBIOS modificado. No actualizar BIOS de placa base por error. No se ha flasheado.
+
 ## Otras MSI
 - MSI-02 y MSI-04-B: ROM legacy de 59392 bytes con SHA256 idéntico `0d604f679e8d4ae380efe5406421a2e05e2ff45622e6409141ac86142a72e613`, variante .103 de aspecto fábrica. No es respaldo completo ni confirmación oficial.
 - MSI-03: .modificada, límites 1450/900 MHz y 130 W según comparación previa. Hash legacy distinto (ver evidence/results.csv).

@@ -26,6 +26,8 @@ Driver NVIDIA 595.104.02, CUDA reportado 13.2. Núcleo reposo 42 °C, memoria y 
 
 - AMDVBFlash 4.71 confirmó hardware y hashes; -biosfileinfo no extrae P/N de ninguno de los archivos. Sin cambios en VBIOS.
 
+- 6 dic: soporte MSI remite a MSI Center Live Update para obtener firmware, sin enviar ROM. Pendiente escaneo Windows; no confirma contenido de fábrica ni compatibilidad .101.
+
 ## MSI-02, MSI-03, MSI-04
 - MSI-02: hotspot salto a 102 °C, edge 51, VRAM 46, fase 1,1 s; guard activado. Prioridad térmica.
 - MSI-03: primer intento sin dGPU detectada (solo iGPU); directo y Gen1 completaron 2 fases cada uno, 26.873 y 26.791 iteraciones, máximos 65/82/84 y 63/86/84. Evidencia de VBIOS ajustado para minería; revisión pendiente.
