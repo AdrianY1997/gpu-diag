@@ -4,7 +4,7 @@ Son seis AMD RX 5700 XT para minería: cuatro MSI MECH OC y dos PowerColor. La E
 
 | Etiqueta | Modelo / SKU conocido | Resultado pre-mantenimiento | Acción |
 |---|---|---|---|
-| MSI-01 | MSI Radeon RX 5700 XT MECH OC, 602-V381-170, Samsung GDDR6 | Inestable 900 MHz; 875 MHz provisionalmente estable; doble uso de VRAM ~91%; GPU-Z Windows identifica 1002:731F / 1462:3810 | Dos respaldos completos Linux idénticos; extracción GPU-Z adicional de 512 KiB (hash en vbios.md), comparación pendiente; verificar VBIOS de fábrica y servicio térmico |
+| MSI-01 | MSI Radeon RX 5700 XT MECH OC, 602-V381-170, Samsung GDDR6 | R2: dos fases estándar PASS a MCLK 875 MHz / OD 1475 MHz–810 mV; máximos 55/61/80 °C y 98 W. Cobertura VRAM aproximada 46,2 % (3,69/7,98 GiB), por lo que no es certificación completa. | Dos respaldos completos Linux idénticos; extracción GPU-Z adicional de 512 KiB (hash en vbios.md), comparación pendiente; verificar VBIOS de fábrica y servicio térmico; R2 provisional |
 | MSI-02 | MSI MECH OC, 602-V381-42 | Parada hotspot 102 °C en 1,1 s de fase | No cargar hasta mantenimiento; respaldo VBIOS |
 | MSI-03 | MSI MECH OC, 602-V381-42 | Directo y Gen1: dos fases PASS cada uno; 65/82/84 y 63/86/84 °C | Respaldo completo, revisar VBIOS modificado, repetir |
 | MSI-04 | MSI MECH OC, 602-V381-42 | Intentos MSI-04 y MSI-04-B: 100/107 °C hotspot; identificación física inicial dudosa | Verificar identidad, no cargar antes de mantenimiento |
