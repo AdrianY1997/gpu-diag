@@ -1,4 +1,4 @@
-# Estado al 5 de diciembre de 2026
+# Estado al 7 de diciembre de 2026
 
 ## Punto actual
 MSI-01: recuperación por software provisional. El VBIOS actual está modificado para minería o tiene límites no típicos de fábrica. A 900 MHz de memoria hay resets repetidos aun con ventilador fijo 70% y con ensayo de voltaje. A 875 MHz, dos pruebas extendidas (12 fases combinadas, 159.551 iteraciones registradas) terminaron sin errores reportados. Prueba doble posterior: dos procesos, 13.724 iteraciones, 7454/8176 MiB ocupados (~91,2%), máximos 51/58/78 °C (edge/hotspot/mem), sin error registrado en kernel de esa prueba. Frecuencia de 875 MHz era el ajuste previsto, no registrada por esa prueba doble. No se ha restaurado VBIOS ni realizado mantenimiento térmico. No operar de forma permanente sin validación posterior.
@@ -9,10 +9,12 @@ Actualización: inspección binaria confirma mismos IDs, familia, cadenas Samsun
 
 AMDVBFlash 4.71 volvió a identificar .102 en adapter 0; -biosfileinfo no encuentra P/N en candidato ni respaldo, hashes verificados en el banco. Compatibilidad exacta pendiente de MSI; no se ha flasheado.
 
-**Respuesta MSI (06 dic):** no facilita la ROM directamente; indica buscar firmware mediante MSI Center Live Update. Próximo paso inmediato: escaneo en Windows (sin flashear), obtener versión ofrecida. Ver docs/vbios.md. Si no hay actualización, pedir reinstalación de la misma versión por posible modificación.
+**Respuesta MSI (06 dic):** no facilita la ROM directamente; indica buscar firmware mediante MSI Center Live Update.
+ 
+**Windows To Go (07 dic):** MSI Center > Actualización avanzada muestra “No hay actualizaciones disponibles”, pero la pantalla no identifica RX 5700 XT ni VGA BIOS; no confirma el estado de la VBIOS de la GPU. GPU-Z 2.72.0 identifica MSI RX 5700 XT, 1002:731F / 1462:3810, Samsung GDDR6 8 GB y BIOS Version 017.001.000.049.000000. Extracción de solo lectura `MSI-01-GPUZ-WINDOWS.rom`: 524288 bytes, SHA256 `3C7B8DFC12AE0AF2745E69670F53C61895511B4D2A7C78A57858B0A6E4888842`. Mismo tamaño que el candidato .101, hash diferente; comparación binaria/estructural pendiente. La lectura GPU-Z de 512 KiB no sustituye los respaldos completos de 1 MiB. No se ha flasheado. Ver docs/vbios.md.
 
 ## Siguiente acción
-1. No repetir pruebas a 900 MHz ni flashear MSI-01 ahora. Consultar a MSI por ROM de fábrica para SKU 602-V381-170 y Samsung; comparar sin escritura. Preservar los dos respaldos existentes.
+1. No repetir pruebas a 900 MHz ni flashear MSI-01 ahora. Analizar la extracción GPU-Z de 512 KiB frente al respaldo completo y al candidato .101; solicitar a MSI la .102 original o confirmación escrita para SKU 602-V381-170 y Samsung. Preservar los respaldos existentes.
 2. Verificar ventilación automática y ajustes con `sudo lact cli stats` y lecturas de sysfs; apagar antes de cambiar tarjeta.
 3. Conectar MSI-02 individualmente y obtener dos respaldos completos de VBIOS de solo lectura (ver docs/vbios.md). No someter a carga: hotspot alcanzó 102 °C. Luego MSI-03 de la misma forma; verificar candidato de fábrica por SKU, no copiar ROM sin comprobar.
 4. Esperar materiales/herramientas para mantenimiento de las seis tarjetas, en especial MSI-02/MSI-04. Repetir pruebas post-mantenimiento en frecuencia de fábrica verificada.
