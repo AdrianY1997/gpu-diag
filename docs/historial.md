@@ -28,6 +28,11 @@ Driver NVIDIA 595.104.02, CUDA reportado 13.2. Núcleo reposo 42 °C, memoria y 
 
 - 6 dic: soporte MSI remite a MSI Center Live Update para obtener firmware, sin enviar ROM. Pendiente escaneo Windows; no confirma contenido de fábrica ni compatibilidad .101.
 
+
+- 2026-12-07: Windows To Go. MSI Center > Actualización avanzada mostró “No hay actualizaciones disponibles / Ya está todo actualizado”; la pantalla no identifica VGA BIOS ni RX 5700 XT, por lo que no confirma el estado de firmware de la GPU. No se aplicó ninguna actualización.
+- 2026-12-07: GPU-Z 2.72.0, tras seleccionar AMD Radeon RX 5700 XT en el selector (la primera captura mostraba la iGPU Intel UHD 610), identificó Navi 10 C1, MSI, PCI 1002:731F, subsistema 1462:3810 y Samsung GDDR6 8192 MB. BIOS Version mostrada: 017.001.000.049.000000.
+- Extracción GPU-Z `MSI-01-GPUZ-WINDOWS.rom`: 524288 bytes; SHA256 `3C7B8DFC12AE0AF2745E69670F53C61895511B4D2A7C78A57858B0A6E4888842`. Mismo tamaño que el candidato .101 (512 KiB), pero hash diferente de `f39b9de5e2a2d9c72924333ac445547d76fcdeb2f3fe9e4ce3ad8dc33139a44b`; no es idéntica byte por byte. La extracción es de 512 KiB y no reemplaza las dos lecturas completas de 1 MiB del chip. Aún no se ha hecho comparación estructural ni se ha flasheado.
+
 ## MSI-02, MSI-03, MSI-04
 - MSI-02: hotspot salto a 102 °C, edge 51, VRAM 46, fase 1,1 s; guard activado. Prioridad térmica.
 - MSI-03: primer intento sin dGPU detectada (solo iGPU); directo y Gen1 completaron 2 fases cada uno, 26.873 y 26.791 iteraciones, máximos 65/82/84 y 63/86/84. Evidencia de VBIOS ajustado para minería; revisión pendiente.
