@@ -37,6 +37,15 @@
 - Consulta nativa propuesta (sin actualizar firmware): `sudo apt install -y fwupd`, `sudo fwupdmgr refresh`, `fwupdmgr get-devices`, `fwupdmgr get-updates`. Referencia https://github.com/fwupd/fwupd/blob/main/src/fwupdmgr.md. Soporte LVFS específico para esta GPU no confirmado; esperar resultado. No ejecutar `fwupdmgr update`.
 - Alternativa: iniciar Windows en el mismo banco usando SSD de repuesto (desconectar SSD de diagnóstico al instalar para protegerlo), GPU directa x16, iGPU y una sola AMD. Consultar Live Update sin aplicar firmware; pedir al soporte enlace oficial o reinstalación de .102 si no hay actualización. No se ha flasheado.
 
+
+### 2026-12-07: lectura independiente desde Windows To Go (GPU-Z)
+- MSI Center > Actualización avanzada, escaneo del 07/12/2026: muestra “No hay actualizaciones disponibles / Ya está todo actualizado”. La pantalla no identifica RX 5700 XT ni VGA BIOS; por tanto, no demuestra que MSI Center haya consultado o validado la VBIOS de la GPU. No se instaló nada.
+- GPU-Z 2.72.0, seleccionando AMD Radeon RX 5700 XT (no la iGPU Intel UHD 610), muestra GPU Navi 10 C1, subvendor MSI, Device ID 1002:731F, Subsystem 1462:3810, Samsung GDDR6 8192 MB y BIOS Version 017.001.000.049.000000. Coincide con la identidad registrada de MSI-01.
+- GPU-Z guardó `MSI-01-GPUZ-WINDOWS.rom`: 524288 bytes (512 KiB), SHA256 `3C7B8DFC12AE0AF2745E69670F53C61895511B4D2A7C78A57858B0A6E4888842`. Es una extracción de 512 KiB, no una lectura completa del chip MX25L8006E de 1 MiB obtenida con AMDVBFlash.
+- El tamaño coincide con el candidato .101 de 512 KiB, pero el hash de Windows no coincide con el candidato (`f39b9de5e2a2d9c72924333ac445547d76fcdeb2f3fe9e4ce3ad8dc33139a44b`); no son byte por byte idénticos. El campo BIOS Version de GPU-Z solo muestra 017.001.000.049.000000 y no permite por sí solo distinguir la configuración .101 de la .102, pues ambas se han visto con esa misma cadena.
+- La ROM de Windows todavía no se ha inspeccionado ni comparado estructuralmente con el respaldo de 1 MiB o el candidato .101. Conservarla fuera del repositorio público; el manifiesto publica únicamente tamaño y hash. No flashear ni modificar la VBIOS.
+- Próximo paso: analizar el archivo extraído de GPU-Z (cabeceras ATOM/PCIR, IDs, cadenas de configuración, tablas y regiones Legacy/EFI) y compararlo con el respaldo completo y el candidato .101. Seguir solicitando a MSI la ROM .102 original o confirmación inequívoca para SKU 602-V381-170 y Samsung GDDR6.
+
 ## Otras MSI
 - MSI-02 y MSI-04-B: ROM legacy de 59392 bytes con SHA256 idéntico `0d604f679e8d4ae380efe5406421a2e05e2ff45622e6409141ac86142a72e613`, variante .103 de aspecto fábrica. No es respaldo completo ni confirmación oficial.
 - MSI-03: .modificada, límites 1450/900 MHz y 130 W según comparación previa. Hash legacy distinto (ver evidence/results.csv).
