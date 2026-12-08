@@ -1,6 +1,15 @@
 # VBIOS: diagnóstico y respaldo (no flasheo)
 
 ## MSI-01
+
+### Objetivo de recuperación a valores de fábrica (07/12/2026)
+- La prioridad del propietario es restaurar MSI-01 a fábrica **solo si se demuestra que el VBIOS instalado está modificado/no corresponde a la ROM oficial exacta**, y recuperar el rendimiento nominal completo.
+- Especificación pública MSI para Radeon RX 5700 XT MECH OC: base 1670 MHz, Game Clock 1815 MHz, Boost hasta 1925 MHz, memoria 14 Gbps, consumo de tarjeta declarado 225 W, conectores 8-pin + 6-pin y PSU recomendada 750 W. Referencia oficial: https://www.msi.com/Graphics-Card/Radeon-RX-5700-XT-MECH-OC/Specification.
+- Interpretación de memoria: MCLK 875 MHz equivale a la velocidad nominal GDDR6 de 14 Gbps; 900 MHz equivale a ~14,4 Gbps y es overclock, no requisito de fábrica. El fallo a 900 MHz no demuestra por sí solo pérdida de rendimiento de fábrica.
+- No comparar directamente el límite de 140 W anotado por telemetría/driver con los 225 W de consumo de tarjeta publicados por MSI: primero confirmar si el sensor representa ASIC PPT, potencia de placa o límite PowerPlay. No forzar un límite de 225 W a ciegas.
+- Secuencia: (1) conservar ROM y configuración actual; (2) identificar revisión exacta de PCB/SKU y conseguir de MSI la ROM oficial .102 correspondiente o checksum oficial; (3) comparar binariamente/decodificar PowerPlay, voltajes, relojes, straps y límites; (4) si la .102 actual es original, no flashear y buscar límites en driver/LACT, alimentación y térmicos; (5) si está modificada, restaurar únicamente imagen oficial confirmada, con tarjeta directa x16, una AMD, respaldo verificado y recuperación preparada; (6) mantenimiento térmico y validación escalonada a valores nominales antes de cualquier OC.
+- No usar el candidato .101 como sustituto de la .102 por coincidencia de modelo/IDs. No escribir VBIOS mientras no se confirme firmware exacto y causa de la limitación.
+
 - PCI 1002:731f / subsystem 1462:3810, Navi10, 40 CU, Samsung GDDR6, 8176 MiB utilizables, en riser Gen1 x1.
 - Etiqueta 602-V381-170, MSI Radeon RX 5700 XT MECH OC.
 - AMDVBFLASH 4.71: adapter 0, bus 03:00, flash MX25L8006E 1024 KiB, test pass, product 113-MSITV381MH.102, config 102.bin, BIOS 017.001.000.049.000000, 2019/11/12 20:21. Legacy 59392 B y EFI 44032 B.
