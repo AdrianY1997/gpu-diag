@@ -1,6 +1,9 @@
 # Estado al 7 de diciembre de 2026
 
 ## Punto actual
+## Objetivo principal de MSI-01
+Restaurar la configuración de fábrica **solo si se confirma que la VBIOS actual está modificada o no es la imagen oficial correcta**, y recuperar el rendimiento nominal. Especificación MSI MECH OC: base 1670 MHz, Game 1815 MHz, Boost hasta 1925 MHz, GDDR6 14 Gbps, consumo declarado 225 W, conectores 8-pin + 6-pin. MCLK 875 MHz corresponde a 14 Gbps nominal; 900 MHz es OC (~14,4 Gbps), no objetivo de fábrica. El límite de 140 W registrado en telemetría no se debe equiparar directamente a los 225 W publicados hasta confirmar qué magnitud mide el sensor. Referencia: https://www.msi.com/Graphics-Card/Radeon-RX-5700-XT-MECH-OC/Specification. No flashear .101; primero obtener .102 oficial exacta, comparar tablas PowerPlay/voltajes/straps y separar problemas de firmware, software, térmicos y alimentación.
+
 MSI-01: recuperación por software provisional. El VBIOS actual está modificado para minería o tiene límites no típicos de fábrica. A 900 MHz de memoria hay resets repetidos aun con ventilador fijo 70% y con ensayo de voltaje. A 875 MHz, dos pruebas extendidas (12 fases combinadas, 159.551 iteraciones registradas) terminaron sin errores reportados. Prueba doble posterior: dos procesos, 13.724 iteraciones, 7454/8176 MiB ocupados (~91,2%), máximos 51/58/78 °C (edge/hotspot/mem), sin error registrado en kernel de esa prueba. Frecuencia de 875 MHz era el ajuste previsto, no registrada por esa prueba doble. No se ha restaurado VBIOS ni realizado mantenimiento térmico. No operar de forma permanente sin validación posterior.
 
 **Actualización VBIOS:** el segundo candidato 190805.rom es idéntico al .101 anterior (SHA256 f39b9de5e2a2d9c72924333ac445547d76fcdeb2f3fe9e4ce3ad8dc33139a44b). No aporta una confirmación nueva; no flashear.
